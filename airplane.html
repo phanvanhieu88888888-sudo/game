@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trò Chơi Bắn Máy Bay (Airplane Shooter)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050510;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .game-wrapper {
+            position: relative;
+            box-shadow: 0 0 50px rgba(0, 153, 255, 0.4), 0 0 20px rgba(0, 255, 204, 0.2);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 4px solid #1a1a3a;
+        }
+
+        .hud {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 15px 25px;
+            box-sizing: border-box;
+            z-index: 10;
+            pointer-events: none;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+        }
+
+        .score-container, .lives-container {
+            font-size: 24px;
+            font-weight: 700;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 5px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+
+        canvas {
+            display: block;
+            background: linear-gradient(180deg, #020208 0%, #0a0a20 100%);
+        }
+
+        #overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(4px);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #start-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.8);
+            z-index: 30;
+            flex-direction: column;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 900;
+            text-shadow: 0 0 20px #00e5ff, 0 0 40px #00e5ff;
+            margin: 0 0 20px 0;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .btn-action {
+            margin-top: 20px;
+            background: linear-gradient(45deg, #00d2ff 0%, #3a7bd5 100%);
+            border: none;
+            padding: 15px 50px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            border-radius: 30px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+        }
+
+        .btn-action:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.8);
+        }
+
+        .controls-info {
+            display: flex;
+            justify-content: space-between;
+            width: 600px;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #aaa;
+            background: #111;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #333;
+        }
+
+        .controls-info div {
+            text-align: center;
+        }
+
+        .key {
+            background: #222; border: 1px solid #555; border-radius: 4px; padding: 3px 8px; color: #00e5ff; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-wrapper" id="game-wrapper">
+        <div class="hud">
+            <div class="score-container">SCORE: <span id="score">0</span></div>
+            <div class="lives-container">LIVES: <span id="lives">3</span></div>
+        </div>
+
+        <canvas id="gameCanvas" width="600" height="800"></canvas>
+
+        <div id="start-overlay">
+            <h1>AIRPLANE<br>SHOOTER</h1>
+            <button class="btn-action" id="btn-start">START GAME</button>
+        </div>
+
+        <div id="overlay" style="display: none;">
+            <h1 id="result-text" style="color: #ff3366; text-shadow: 0 0 20px #ff3366;">GAME OVER</h1>
+            <div class="score-container" style="margin-bottom: 20px; border-color: #ff3366;">FINAL SCORE: <span id="final-score">0</span></div>
+            <button class="btn-action" id="btn-restart" style="background: linear-gradient(45deg, #ff3366 0%, #ff9933 100%); box-shadow: 0 0 20px rgba(255, 51, 102, 0.5);">RESTART</button>
+        </div>
+    </div>
+
+    <div class="controls-info">
+        <div>
+            <strong>MOVEMENT</strong><br><br>
+            <span class="key">W</span> <span class="key">A</span> <span class="key">S</span> <span class="key">D</span> or <span class="key">&uarr;</span> <span class="key">&larr;</span> <span class="key">&darr;</span> <span class="key">&rarr;</span>
+        </div>
+        <div>
+            <strong>COMBAT</strong><br><br>
+            Hold <span class="key">SPACE</span> to Shoot
+        </div>
+    </div>
+
+    <script src="js/airplane.js"></script>
+</body>
+</html>
